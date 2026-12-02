@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.theme-obsidian, .theme-obsidian *));
+
+:root {
+  --bg-canvas: #f6f6f3;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f1ed;
+  --bg-hover: #f8f8f5;
+  --border-hairline: #e4e4df;
+  --border-strong: #d1d1ca;
+  --text-primary: #111318;
+  --text-secondary: #4e5563;
+  --text-muted: #7c8391;
+  --accent-ink: #111318;
+  --accent-ink-fg: #ffffff;
+  --accent-cobalt: #1d4ed8;
+  --accent-cobalt-soft: #eff6ff;
+  --card-shadow: 0 1px 2px rgba(17, 19, 24, 0.04), 0 1px 1px rgba(17, 19, 24, 0.02);
+  --elevated-shadow: 0 16px 40px -12px rgba(17, 19, 24, 0.14), 0 4px 12px -4px rgba(17, 19, 24, 0.06);
+}
+
+html.theme-obsidian {
+  --bg-canvas: #0e1014;
+  --bg-surface: #15181e;
+  --bg-subtle: #1c2028;
+  --bg-hover: #1f242e;
+  --border-hairline: #262b36;
+  --border-strong: #363d4d;
+  --text-primary: #f2f4f7;
+  --text-secondary: #a1a9b8;
+  --text-muted: #6c7486;
+  --accent-ink: #f2f4f7;
+  --accent-ink-fg: #0e1014;
+  --accent-cobalt: #60a5fa;
+  --accent-cobalt-soft: rgba(59, 130, 246, 0.14);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --elevated-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.btn-primary {
+  background-color: var(--accent-ink);
+  color: var(--accent-ink-fg);
+  transition: opacity 140ms ease, transform 120ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-arc-flow {
+  animation: dashFlow 1.4s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
